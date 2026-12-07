@@ -1,0 +1,1 @@
+Readme fra øvelse 2
