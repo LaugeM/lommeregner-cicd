@@ -1,0 +1,26 @@
+name: Mit første workflow
+on:
+  push
+  workflow_dispatch # manuel start via knappen "Run workflow"
+jobs:
+  hej:
+    runs-on: ubuntu-latest
+    steps:
+
+      - name: Sig hej
+        run: echo "Hej fra GitHub Actions!"
+
+      - name: Brug kontekster
+        run: |
+          echo "Repo: ${{ github.repository }}"
+          echo "Branch: ${{ github.ref_name }}"
+          echo "Commit: ${{ github.sha }}"
+          echo "Actor: ${{ github.actor }}"
+
+      - name: Tjek .NET SDK og Docker-version
+        run: |
+          echo docker version
+          dotnet --version
+          
+          
+          
