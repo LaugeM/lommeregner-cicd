@@ -1,7 +1,10 @@
 name: Mit første workflow
 on:
-  push
-  workflow_dispatch # manuel start via knappen "Run workflow"
+  push:
+    branches: [ main ] # ved push/merge til main
+  pull_request:
+    branches: [ main ] # ved pull requests mod main
+  workflow_dispatch: # manuel start via knappen "Run workflow"
 jobs:
   hej:
     runs-on: ubuntu-latest
