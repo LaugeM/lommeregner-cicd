@@ -22,8 +22,8 @@ jobs:
 
       - name: Tjek .NET SDK og Docker-version
         run: |
-          echo docker version
-          dotnet --version
+          echo "Docker version: ${{ docker --version }}"
+          echo "dotnet version: ${{ dotnet --version }}"
           
           
           
