@@ -22,7 +22,7 @@ jobs:
     steps:
       # Henter repositoryets kode ned på runneren
       - name: checkout
-        run: actions/checkout@v6
+        uses: actions/checkout@v6
       
       # Installerer den ønskede .NET SDK
       - name: Installer .NET SDK
