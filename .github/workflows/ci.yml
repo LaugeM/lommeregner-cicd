@@ -1,0 +1,52 @@
+name: CI-workflow
+
+# ---------- Hvornår skal pipelinen køre? ----------
+on:
+  push:
+    branches: [ main ] # ved push/merge til main
+  pull_request:
+    branches: [ main ] # ved pull requests mod main
+
+# Variabler der er tilgængelige i alle jobs
+env:
+DOTNET_VERSION: '10.0.x'
+
+jobs:
+  # ================================================================
+  # JOB 1: Byg og test (CI)
+  # ================================================================
+  build-and-test:
+    name: Byg og test
+    runs-on: ubuntu-latest
+    
+    steps:
+      # Henter repositoryets kode ned på runneren
+      - name: checkout
+        run: actions/checkout@v6
+      
+      # Installerer den ønskede .NET SDK
+      - name: Installer .NET SDK
+        uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: ${{ env.DOTNET_VERSION }}
+
+     # Henter NuGet-pakker (fx xUnit)
+      - name: Gendan NuGet-pakker
+        run: dotnet restore
+
+      # Compiler hele løsningen i Release-konfiguration
+      - name: Byg
+        run: dotnet build --configuration Release --no-restore
+
+      # Kører alle tests. Fejler blot én test, stopper pipelinen her
+      # (exit-kode forskellig fra 0), og Docker-jobbet køres ikke.
+      - name: Kør unit tests
+        run: dotnet test --configuration Release --no-build --logger trx --results-directory TestResults
+
+      # Gemmer testrapporten som "artifact" - også hvis testene fejlede
+      - name: Gem testresultater
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: testresultater
+          path: TestResults
