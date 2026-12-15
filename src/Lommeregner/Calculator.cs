@@ -15,7 +15,7 @@ public class Calculator
     /// <returns>Summen af <paramref name="a"/> og <paramref name="b"/>.</returns>
     public int Add(int a, int b)
     {
-        return a + b + 1;
+        return a + b;
     }
     /// <summary>Trækker det andet tal fra det første.</summary>
     /// <param name="a">Tallet der trækkes fra.</param>
