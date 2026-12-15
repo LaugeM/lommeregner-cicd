@@ -16,6 +16,7 @@ public class Calculator
     public int Add(int a, int b)
     {
         return a + b;
+        /// Flot kommentar til øvelse 5
     }
     /// <summary>Trækker det andet tal fra det første.</summary>
     /// <param name="a">Tallet der trækkes fra.</param>
