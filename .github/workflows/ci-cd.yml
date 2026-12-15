@@ -67,7 +67,7 @@ jobs:
 
     steps:
       - name: Hent koden (checkout)
-      uses: actions/checkout@v6
+        uses: actions/checkout@v6
 
       # Image-navne skal være med små bogstaver. ${VAR,,} er bash-syntaks
       # for "lav om til små bogstaver". Fx: ghcr.io/brugernavn/lommeregner-cicd
